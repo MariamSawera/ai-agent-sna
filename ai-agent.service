@@ -1,0 +1,11 @@
+[Unit]
+Description=Agentic AI app
+After=network.target postgresql.service
+[Service]
+User=aiapp
+WorkingDirectory=/opt/ai-agent
+EnvironmentFile=/opt/ai-agent/.env
+ExecStart=/opt/ai-agent/venv/bin/gunicorn -w 2 -t 120 -b 127.0.0.1:8000 app:app
+Restart=always
+[Install]
+WantedBy=multi-user.target

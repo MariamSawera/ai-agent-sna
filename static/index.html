@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Agent</title>
+<style>body{font-family:Arial;max-width:640px;margin:40px auto;padding:0 16px}h1{color:#14532d}
+input{width:75%;padding:10px}button{padding:10px 16px;background:#14532d;color:#fff;border:0}
+pre{white-space:pre-wrap;background:#eef5f0;padding:12px}</style>
+<h1>Agentic AI Assistant</h1>
+<input id="m" placeholder="e.g. What is 45*12? Save it as a note."> <button id="b">Send</button>
+<pre id="o"></pre>
+<script>
+b.onclick=async()=>{o.textContent="Thinking...";try{
+const r=await fetch("/api/agent",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:m.value})});
+const d=await r.json();o.textContent=d.error||d.reply+"\n\nTools used: "+(d.tools.join(", ")||"none")}
+catch(e){o.textContent="Request failed"}};
+</script>

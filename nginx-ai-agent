@@ -1,0 +1,14 @@
+server {
+    listen 80 default_server;
+    return 301 https://$host$request_uri;
+}
+server {
+    listen 443 ssl default_server;
+    ssl_certificate /etc/ssl/certs/ai-agent.crt;
+    ssl_certificate_key /etc/ssl/private/ai-agent.key;
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_read_timeout 120s;
+    }
+}
